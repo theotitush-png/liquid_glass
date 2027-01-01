@@ -1,7 +1,6 @@
 use crate::{hotkey::Hotkey, settings::Settings};
 use eframe::egui;
 use global_hotkey::GlobalHotKeyEvent;
-use std::sync::mpsc::TryRecvError;
 
 pub struct CompanionApp {
     settings: Settings,
@@ -15,7 +14,6 @@ impl CompanionApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let mut style = (*cc.egui_ctx.style()).clone();
         style.visuals = egui::Visuals::dark();
-        style.visuals.window_rounding = egui::CornerRadius::same(22);
         style.visuals.widgets.noninteractive.bg_fill = egui::Color32::from_rgba_unmultiplied(25, 30, 43, 220);
         cc.egui_ctx.set_style(style);
 
@@ -46,7 +44,7 @@ impl CompanionApp {
         let alpha = (self.settings.glass_opacity.clamp(0.2, 1.0) * 235.0) as u8;
         egui::Frame::window(&egui::Style::default())
             .fill(egui::Color32::from_rgba_unmultiplied(22, 27, 40, alpha))
-            .stroke(egui::Stroke::new(1.0, egui::Color32::from_white_alpha(32)))
+            .stroke(egui::Stroke::new(1.0_f32, egui::Color32::from_white_alpha(32)))
             .corner_radius(egui::CornerRadius::same(20))
             .inner_margin(egui::Margin::same(18))
     }
@@ -61,8 +59,7 @@ impl eframe::App for CompanionApp {
                     ctx.send_viewport_cmd(egui::ViewportCommand::Visible(self.visible));
                 }
             }
-            Err(TryRecvError::Empty) => {}
-            Err(TryRecvError::Disconnected) => {}
+            Err(_) => {}
         }
 
         if !self.visible {
