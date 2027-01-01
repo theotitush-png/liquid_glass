@@ -1,0 +1,14 @@
+[package]
+name = "robrun-companion"
+version = "0.1.0"
+edition = "2021"
+description = "A standalone visual companion UI for ROB RUN"
+license = "MIT"
+
+[dependencies]
+eframe = "0.31"
+egui = "0.31"
+global-hotkey = "0.6"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+directories = "6"
